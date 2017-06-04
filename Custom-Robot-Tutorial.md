@@ -62,3 +62,44 @@ Inside your Mod's `Defs` folder, create a new folder entitled `ThingDefs`.  This
 
 I'll be focusing on the values that I wrote in `ALL CAPS`, you can ignore the others if you wish or modify them to change various things about your robot.
 
+**DefName**
+
+`<DefName>` is how the game refers to your robot, so choose something easy to read that doesn't have any spaces.
+
+**Label** 
+
+`<Label>` is what your robot will be displayed as.  If you don't name your robot this is what you will see it listed as on the map.  If you do name it, the name will be shown on the map but in the **Robots** tab it will be shown as `<name>, <label>`.
+
+**Description**
+
+`<Description>` is the text that will get shown on the robot's information tab.  It could be something as simple as `This is a melee combat robot`, or you could choose to elaborate a bit more, such as:
+
+> Equipped with a diamond-sharpened sword and able to instantly recognize and respond to enemy actions, this robot is second to none when it comes to melee combat.  Just make sure it has enough battery for combat!
+
+**workTypeDef**
+
+`<workTypeDef>` - This is what will determine what your robot actually does.  Existing `workTypeDef`s that you can choose from are:
+
++ Research
++ Cleaning
++ Hauling
++ Crafting
++ Art
++ Tailoring
++ Smithing
++ Plantcutting
++ Mining
++ Growing
++ Construction
++ Hunting
++ Cooking
++ Handling
++ Warden
++ Flicker
++ Doctor
++ Firefighter
+
+**destroyedDef**
+
+This should be whatever your `<defName>` is followed by "_disabled".
+
