@@ -154,3 +154,76 @@ This is the file path to the texture to use for your disabled robot.  Textures w
 
 ---
 
+
+The final `ThingDef` you'll add is for the recharging station, and this is where you can decide whether or not your robot will be craftable.  In the same folder create a new file called `YOURMODNAME_Buildings_RechargeStation.xml` and copy and paste the following code to get started:
+
+```
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<ThingDef Class="BaseRobot.ThingDef_BaseRobot_Building_RechargeStation" ParentName="Thing_BaseRechargeStation">
+		<defName>YOURROBOT_RechargeStation</defName>
+		<label>CHARGING STATION LABEL</label>
+		<description>This station comes equipped with a specialized robot.</description>
+		<graphicData>
+			<texPath>Things/Building/YOURROBOT_RechargeStation/YOURROBOTRechargeStation</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(1.7,1.7)</drawSize>
+			<damageData>
+				<rect>(0.05,0.05,0.95,0.95)</rect>
+			</damageData>
+		</graphicData>
+		<Size>(2,2)</Size>
+		<recipeMaker>
+			<workSpeedStat>SmithingSpeed</workSpeedStat>
+			<workSkill>Crafting</workSkill>
+			<effectWorking>Smith</effectWorking>
+			<soundWorking>Recipe_Smith</soundWorking>
+			<recipeUsers>
+				<li>TableMachining</li>
+			</recipeUsers>
+			<workAmount>10000</workAmount>
+			<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		</recipeMaker>
+		<costList>
+			<Steel>100</Steel>
+			<Component>4</Component>
+		</costList>
+		<minifiedDef>AIRobot_MinifiedRechargeStation</minifiedDef>
+		<fillPercent>0.25</fillPercent>
+		<statBases>
+			<MaxHitPoints>50</MaxHitPoints>
+			<Beauty>0</Beauty>
+			<WorkToMake>3000</WorkToMake>
+			<MarketValue>1600</MarketValue>
+			<Mass>10</Mass>
+		</statBases>
+
+		<secondaryGraphicPath>Things/Building/YOURROBOT_RechargeStation/RechargeStation_Empty</secondaryGraphicPath>
+		<spawnThingDef>YOURROBOT</spawnThingDef>
+		<rechargeEfficiency>1.0</rechargeEfficiency>
+	</ThingDef>
+
+</Defs>
+```
+
+**defName**
+
+As before, use the `<defName>` of your robot here followed by `_RechargeStation`
+
+**label**
+
+If you choose to make your robot craftable this is what will be listed in the bill for it.
+
+**texPath**
+
+Textures will be covered in more detail later.  Don't forget to come back and use the right path!
+
+**spawnDef**
+
+Make sure this is the same as your robot's `<defName>`.  This is how your robot will actually be created.
+
+**Craftable Robots**
+
+If you want your robot to be craftable at the Machining Table feel free to tweak values in `<recipeMaker>` and `<costList>` such as the materials required to build your robot.  If you don't want your robot to be craftable (all robots using Base Robots` can be bought from exotic traders by default) then delete both of these sections.
