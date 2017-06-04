@@ -227,3 +227,117 @@ Make sure this is the same as your robot's `<defName>`.  This is how your robot 
 **Craftable Robots**
 
 If you want your robot to be craftable at the Machining Table feel free to tweak values in `<recipeMaker>` and `<costList>` such as the materials required to build your robot.  If you don't want your robot to be craftable (all robots using Base Robots` can be bought from exotic traders by default) then delete both of these sections.
+
+
+### Pawn Defs
+
+In addition to all of those `ThingDefs`, you also need to define a pawn for your robot.  Inside the `Defs` folder create a new folder called `PawnKindDefs`.  Inside this folder create an XML file called `YOURMOD_PawnKinds.xml` and paste the following code into it to get started:
+
+```
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<PawnKindDef>
+		<defName>YOURROBOT</defName>
+		<label>ROBOT LABEL</label>
+		<race>YOURROBOT</race>
+		<combatPower>999999</combatPower>
+		<chemicalAddictionChance>0.0</chemicalAddictionChance>
+		<baseRecruitDifficulty>1</baseRecruitDifficulty>
+		<backstoryCategory>Spacer</backstoryCategory>
+		<isFighter>false</isFighter>
+		<wildSpawn_spawnWild>false</wildSpawn_spawnWild>
+		<lifeStages>
+			<li>
+				<bodyGraphicData>
+					<texPath>Things/YOURMOD/YOURROBOT</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(1.7,1.7)</drawSize>
+					<shadowData>
+						<volume>(0.2, 0.1, 0.2)</volume>
+						<offset>(0,0.5,0)</offset>
+					</shadowData>
+				</bodyGraphicData>
+			</li>
+		</lifeStages>
+		<weaponMoney>
+			<min>0</min>
+			<max>0</max>
+		</weaponMoney>
+		<weaponTags>
+			<li>Gun</li>
+		</weaponTags>
+		<apparelTags>
+			<li>Spacer</li>
+		</apparelTags>
+		<apparelMoney>
+			<min>0</min>
+			<max>0</max>
+		</apparelMoney>
+		<gearHealthRange>
+			<min>0.2</min>
+			<max>2.0</max>
+		</gearHealthRange>
+		<invNutrition>0.05</invNutrition>
+		<apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+		<apparelAllowHeadwearChance>0.04</apparelAllowHeadwearChance>
+		<backstoryCryptosleepCommonality>0.04</backstoryCryptosleepCommonality>
+		<forceNormalGearQuality>false</forceNormalGearQuality>
+	</PawnKindDef>
+
+</Defs>
+```
+
+**defName & race**
+
+Make sure you properly match these to your robot
+
+**texPath**
+
+Don't forget to come back later and make sure your paths are right!
+
+
+## Textures
+
+This is the other main part of your robot mod.  Your textures should have a resolution of 128 x 128 pixels.  If you haven't created any textures before I recommend using [Inkscape](https://inkscape.org/en/).  I use it for creating all of my textures as I generally prefer creating in vector art and then exporting to PNG.
+
+As you saw earlier in the defs, you will need to have a specific folder structure to store your textures.  First you need a `Textures` folder inside of your mod.  Inside of this folder add a `Buildings` folder to store textures for your charging station and a folder named after your robot.
+
+Inside the folder for your robot textures you will have to add three textures for your robot.  These files are for the front, back, and side view of your robot.  After you're done your `Textures` folder should look like this:
+
+```
+Textures/Things/YOURROBOT/YourRobot_back.png
+Textures/Things/YOURROBOT/YourRobot_front.png
+Textures/Things/YOURROBOT/YourRobot_side.png
+```
+
+The next step is to create textures for your recharging station.  This will require double the amount of textures because you need 3 textures for what your station looks like when empty and 3 more for what it looks like when it has the robot on it charging.  In addition to the 3 files from above, your `Textures` folder should have these files:
+
+```
+Textures/Things/Building/YOURROBOT_RechargeStation/YourRobotRechargeStation_back.png
+Textures/Things/Building/YOURROBOT_RechargeStation/YourRobotRechargeStation_front.png
+Textures/Things/Building/YOURROBOT_RechargeStation/YourRobotRechargeStation_side.png
+Textures/Things/Building/YOURROBOT_RechargeStation/RechargeStation_Empty_back.png
+Textures/Things/Building/YOURROBOT_RechargeStation/RechargeStation_Empty_front.png
+Textures/Things/Building/YOURROBOT_RechargeStation/RechargeStation_Empty_side.png
+```
+
+
+### Language Support
+
+In addition to the Defs and Textures, please add an XML file for your language.  You can put it in `Languages/YOUR_LANGUAGE/DefInjected/ThingDef/YourRobot.xml` and fill in the following details:
+
+```
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+	<YourRobot_RechargeStation.label>LABEL</YourRobot_RechargeStation.label>
+	<YourRobot_RechargeStation.description>DESCRIPTION</YourRobot_RechargeStation.description>
+
+	<YourRobot.description>DESCRIPTION</YourRobot.description>
+
+	<YourRobot_disabled.label>LABEL</YourRobot_disabled.label>
+	<YourRobot_disabled.description>DESCRIPTION</YourRobot_disabled.description>
+
+</LanguageData>
+```
