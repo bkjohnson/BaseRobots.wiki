@@ -103,3 +103,54 @@ I'll be focusing on the values that I wrote in `ALL CAPS`, you can ignore the ot
 
 This should be whatever your `<defName>` is followed by "_disabled".
 
+
+---
+
+
+The next file to add is for your "Disabled" `ThingDef`.  Like before, create an XML file inside `ThingDefs` named `YOURMODNAME_disabled.xml`.  You can copy and paste the following to get started:
+
+```
+<?xml version="1.0" encoding="utf-8" ?>
+<ThingDefs>
+
+	<ThingDef ParentName="DisabledBase">
+		<defName>YOURROBOT_disabled</defName>
+		<label>YOURROBOT (disabled)</label>
+		<description>DISABLED DESCRIPTION</description>
+		<graphicData>
+			<texPath>Things/YOURMOD/YOURROBOT_DISABLEDTEXTURE</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.7,1.7)</drawSize>
+		</graphicData>
+		<statBases>
+			<WorkToMake>15000</WorkToMake>
+			<Mass>12</Mass>
+		</statBases>
+		<soundDrop>ChunkRock_Drop</soundDrop>
+		<butcherProducts>
+			<Steel>25</Steel>
+		</butcherProducts>
+		<costList>
+			<Steel>35</Steel>
+			<Component>5</Component>
+		</costList>
+	</ThingDef>
+
+</ThingDefs>
+```
+
+**defName**
+
+This should be the `<defName>` you used for your robot in the previous file followed by `_disabled`.
+
+**label**
+
+List the name of your robot here
+
+**texPath**
+
+This is the file path to the texture to use for your disabled robot.  Textures will be covered in more detail later.
+
+
+---
+
