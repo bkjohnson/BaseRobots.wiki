@@ -2,6 +2,13 @@
 
 With Base Robots it is easy to create your own custom robot mod only by changing some values in XML and adding the textures you want for your robot.  This tutorial will focus on how to add content specific to Base Robots.  For more general Rimworld modding tutorials, [this is a good place to start](https://github.com/roxxploxx/RimWorldModGuide/wiki/Getting-Started-at-Modding).
 
+## Examples
+
+If you want to see the structure and defs for a working robot mod, here are some examples:
+
++ [Hauling Robots source](https://github.com/bkjohnson/HaulingRobots) and [Steam link](http://steamcommunity.com/sharedfiles/filedetails/?id=937725712)
++ [Cleaning Robots source](https://github.com/bkjohnson/CleaningRobots) and [Steam link](http://steamcommunity.com/sharedfiles/filedetails/?id=939249024)
+
 ## Defs
 
 To add a robot you need a few different kinds of defs:
