@@ -106,6 +106,20 @@ I'll be focusing on the values that I wrote in `ALL CAPS`, you can ignore the ot
 + Doctor
 + Firefighter
 
+**Skill Levels**
+
+If you wish your robot to be more/less skilled for a particular skill, you can add the following **underneath** `<robotWorkTypes>`, changing values where appropriate:
+
+```
+<robotSkills>
+        <li>
+            <skillDef>Mining</skillDef>
+            <level>20</level>
+            <passion>Major</passion>
+        </li>
+</robotSkills>
+```
+
 **destroyedDef**
 
 This should be whatever your `<defName>` is followed by "_disabled".
